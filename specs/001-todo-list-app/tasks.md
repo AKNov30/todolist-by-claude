@@ -23,12 +23,12 @@
 
 **Purpose**: Scaffold React + TypeScript project with all tooling configured
 
-- [ ] T001 Create Vite + React + TypeScript project using `npm create vite@latest . -- --template react-ts` in repository root
-- [ ] T002 [P] Install runtime dependencies: `zustand` for state management
-- [ ] T003 [P] Install dev dependencies: `@tailwindcss/vite`, `tailwindcss`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `eslint`, `prettier`, `eslint-config-prettier`
-- [ ] T004 [P] Configure TypeScript strict mode in tsconfig.json (`"strict": true`), ESLint with React rules, and Prettier with consistent formatting
-- [ ] T005 [P] Configure Tailwind CSS (vite.config.ts plugin + src/index.css directives) and Vitest (vitest.config.ts with jsdom environment + tests/setup.ts)
-- [ ] T006 Verify setup: `npm run dev`, `npm run test:run`, `npm run lint`, `npm run type-check`, and `npm run build` all succeed with zero errors
+- [x] T001 Create Vite + React + TypeScript project using `npm create vite@latest . -- --template react-ts` in repository root
+- [x] T002 [P] Install runtime dependencies: `zustand` for state management
+- [x] T003 [P] Install dev dependencies: `@tailwindcss/vite`, `tailwindcss`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`, `eslint`, `prettier`, `eslint-config-prettier`
+- [x] T004 [P] Configure TypeScript strict mode in tsconfig.json (`"strict": true`), ESLint with React rules, and Prettier with consistent formatting
+- [x] T005 [P] Configure Tailwind CSS (vite.config.ts plugin + src/index.css directives) and Vitest (vitest.config.ts with jsdom environment + tests/setup.ts)
+- [x] T006 Verify setup: `npm run dev`, `npm run test:run`, `npm run lint`, `npm run type-check`, and `npm run build` all succeed with zero errors
 
 **Checkpoint**: Tooling ready — all dev commands work. Commit with `chore: scaffold Vite + React + TS project with tooling`.
 
@@ -40,18 +40,18 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 [P] Define Task entity types and all related interfaces (Task, CreateTaskInput, UpdateTaskInput, TaskStatus, TaskPriority, SortField, StatusFilter, PriorityFilter) in src/types/task.ts per contracts/task-service.ts
-- [ ] T008 [P] Define app constants (STORAGE_KEY, PRIORITY_COLORS, PRIORITY_ORDER, DEFAULT_PRIORITY, DEFAULT_SORT, DEFAULT_FILTER) in src/utils/constants.ts
-- [ ] T009 Write unit tests for dateUtils (isOverdue returns true for past dates, false for future/null; formatDate produces readable output) in tests/unit/dateUtils.test.ts
-- [ ] T010 Implement dateUtils (isOverdue, formatDate) in src/utils/dateUtils.ts — make tests pass
-- [ ] T011 Write unit tests for storageService (loadTasks returns empty array when nothing stored, loadTasks parses valid JSON, loadTasks returns empty array for invalid JSON, saveTasks writes to localStorage, saveTasks returns false when storage full) in tests/unit/storageService.test.ts
-- [ ] T012 Implement storageService (loadTasks, saveTasks) in src/services/storageService.ts — make tests pass
-- [ ] T013 Write unit tests for validationService.validateCreateInput (rejects empty title, rejects whitespace-only title, rejects title > 150 chars, accepts valid title, rejects description > 1000 chars) in tests/unit/validationService.test.ts
-- [ ] T014 Implement validationService.validateCreateInput in src/services/validationService.ts — make tests pass
-- [ ] T015 [P] Create reusable Button component (variants: primary, danger, ghost; disabled state; aria-label prop) in src/components/shared/Button.tsx
-- [ ] T016 [P] Create reusable Input component (label, placeholder, maxLength, error message display, onChange/onKeyDown handlers) in src/components/shared/Input.tsx
-- [ ] T017 [P] Create reusable Modal component (title, message, confirm/cancel buttons, overlay click to cancel, focus trap) in src/components/shared/Modal.tsx
-- [ ] T018 Set up App shell with basic layout structure (header area, main content area, footer area) in src/App.tsx, entry point in src/main.tsx, Tailwind directives in src/index.css
+- [x] T007 [P] Define Task entity types and all related interfaces (Task, CreateTaskInput, UpdateTaskInput, TaskStatus, TaskPriority, SortField, StatusFilter, PriorityFilter) in src/types/task.ts per contracts/task-service.ts
+- [x] T008 [P] Define app constants (STORAGE_KEY, PRIORITY_COLORS, PRIORITY_ORDER, DEFAULT_PRIORITY, DEFAULT_SORT, DEFAULT_FILTER) in src/utils/constants.ts
+- [x] T009 Write unit tests for dateUtils (isOverdue returns true for past dates, false for future/null; formatDate produces readable output) in tests/unit/dateUtils.test.ts
+- [x] T010 Implement dateUtils (isOverdue, formatDate) in src/utils/dateUtils.ts — make tests pass
+- [x] T011 Write unit tests for storageService (loadTasks returns empty array when nothing stored, loadTasks parses valid JSON, loadTasks returns empty array for invalid JSON, saveTasks writes to localStorage, saveTasks returns false when storage full) in tests/unit/storageService.test.ts
+- [x] T012 Implement storageService (loadTasks, saveTasks) in src/services/storageService.ts — make tests pass
+- [x] T013 Write unit tests for validationService.validateCreateInput (rejects empty title, rejects whitespace-only title, rejects title > 150 chars, accepts valid title, rejects description > 1000 chars) in tests/unit/validationService.test.ts
+- [x] T014 Implement validationService.validateCreateInput in src/services/validationService.ts — make tests pass
+- [x] T015 [P] Create reusable Button component (variants: primary, danger, ghost; disabled state; aria-label prop) in src/components/shared/Button.tsx
+- [x] T016 [P] Create reusable Input component (label, placeholder, maxLength, error message display, onChange/onKeyDown handlers) in src/components/shared/Input.tsx
+- [x] T017 [P] Create reusable Modal component (title, message, confirm/cancel buttons, overlay click to cancel, focus trap) in src/components/shared/Modal.tsx
+- [x] T018 Set up App shell with basic layout structure (header area, main content area, footer area) in src/App.tsx, entry point in src/main.tsx, Tailwind directives in src/index.css
 
 **Checkpoint**: Foundation ready — types, utils, core services, and shared components available. Commit with `feat: add foundational types, services, and shared components`.
 
@@ -65,21 +65,21 @@
 
 ### Tests for User Story 1 (TDD — write FIRST, verify FAIL)
 
-- [ ] T019 [US1] Write unit tests for taskService (createTask generates UUID/timestamps/pending status, createTask validates via validationService, deleteTask removes task and returns true, deleteTask returns false for unknown id, toggleTaskStatus flips pending↔completed, toggleTaskStatus updates updatedAt, getTask returns task or undefined, getAllTasks returns all tasks) in tests/unit/taskService.test.ts
+- [x] T019 [US1] Write unit tests for taskService (createTask generates UUID/timestamps/pending status, createTask validates via validationService, deleteTask removes task and returns true, deleteTask returns false for unknown id, toggleTaskStatus flips pending↔completed, toggleTaskStatus updates updatedAt, getTask returns task or undefined, getAllTasks returns all tasks) in tests/unit/taskService.test.ts
 
 ### Implementation for User Story 1
 
-- [ ] T020 [US1] Implement taskService (createTask, deleteTask, toggleTaskStatus, getTask, getAllTasks) in src/services/taskService.ts — make tests pass
-- [ ] T021 [US1] Implement taskStore with Zustand (tasks state, addTask, deleteTask, toggleTask actions, loadFromStorage, auto-save to localStorage on every mutation via subscribe) in src/store/taskStore.ts
-- [ ] T022 [US1] Write integration test for TaskInput (typing title + Enter creates task, empty title shows validation error, input clears after successful add, maxLength 150 enforced) in tests/integration/TaskInput.test.tsx
-- [ ] T023 [US1] Implement TaskInput component (text input with placeholder, Enter key handler, validation feedback, calls store.addTask) in src/components/TaskInput/TaskInput.tsx
-- [ ] T024 [US1] Write integration test for TaskItem (checkbox toggles status, completed task shows strikethrough, delete button opens Modal, confirm deletes task, cancel keeps task) in tests/integration/TaskItem.test.tsx
-- [ ] T025 [US1] Implement TaskItem component (checkbox, title with conditional strikethrough, delete button triggering Modal confirmation) in src/components/TaskItem/TaskItem.tsx
-- [ ] T026 [US1] Write integration test for TaskList (renders list of tasks, shows empty state when no tasks, updates when tasks change) in tests/integration/TaskList.test.tsx
-- [ ] T027 [US1] Implement TaskList component (maps tasks to TaskItem, displays empty state message "No tasks yet. Add one above!") in src/components/TaskList/TaskList.tsx
-- [ ] T028 [US1] Wire App.tsx: integrate TaskInput + TaskList with taskStore, call loadFromStorage on mount
-- [ ] T029 [US1] Write integration test for full US1 flow (add task → appears in list, toggle → strikethrough, delete → confirm → removed, persistence after simulated reload) in tests/integration/App.test.tsx
-- [ ] T030 [US1] Run full test suite, verify all US1 acceptance scenarios pass, fix any failures
+- [x] T020 [US1] Implement taskService (createTask, deleteTask, toggleTaskStatus, getTask, getAllTasks) in src/services/taskService.ts — make tests pass
+- [x] T021 [US1] Implement taskStore with Zustand (tasks state, addTask, deleteTask, toggleTask actions, loadFromStorage, auto-save to localStorage on every mutation via subscribe) in src/store/taskStore.ts
+- [x] T022 [US1] Write integration test for TaskInput (typing title + Enter creates task, empty title shows validation error, input clears after successful add, maxLength 150 enforced) in tests/integration/TaskInput.test.tsx
+- [x] T023 [US1] Implement TaskInput component (text input with placeholder, Enter key handler, validation feedback, calls store.addTask) in src/components/TaskInput/TaskInput.tsx
+- [x] T024 [US1] Write integration test for TaskItem (checkbox toggles status, completed task shows strikethrough, delete button opens Modal, confirm deletes task, cancel keeps task) in tests/integration/TaskItem.test.tsx
+- [x] T025 [US1] Implement TaskItem component (checkbox, title with conditional strikethrough, delete button triggering Modal confirmation) in src/components/TaskItem/TaskItem.tsx
+- [x] T026 [US1] Write integration test for TaskList (renders list of tasks, shows empty state when no tasks, updates when tasks change) in tests/integration/TaskList.test.tsx
+- [x] T027 [US1] Implement TaskList component (maps tasks to TaskItem, displays empty state message "No tasks yet. Add one above!") in src/components/TaskList/TaskList.tsx
+- [x] T028 [US1] Wire App.tsx: integrate TaskInput + TaskList with taskStore, call loadFromStorage on mount
+- [x] T029 [US1] Write integration test for full US1 flow (add task → appears in list, toggle → strikethrough, delete → confirm → removed, persistence after simulated reload) in tests/integration/App.test.tsx
+- [x] T030 [US1] Run full test suite, verify all US1 acceptance scenarios pass, fix any failures
 
 **Checkpoint**: US1 MVP complete — users can create, complete, delete tasks with persistence. Commit with `feat: implement US1 — task CRUD with persistence (MVP)`.
 
@@ -93,19 +93,19 @@
 
 ### Tests for User Story 2 (TDD — write FIRST, verify FAIL)
 
-- [ ] T031 [US2] Write unit tests for taskService.updateTask (updates title, updates description, updates priority, updates dueDate, updates updatedAt timestamp, rejects invalid title via validationService, throws for unknown task id) in tests/unit/taskService.test.ts (extend existing file)
-- [ ] T032 [US2] Write unit tests for validationService.validateUpdateInput (rejects empty title if provided, rejects title > 150 chars, rejects description > 1000 chars, accepts partial updates, accepts valid full update) in tests/unit/validationService.test.ts (extend existing file)
+- [x] T031 [US2] Write unit tests for taskService.updateTask (updates title, updates description, updates priority, updates dueDate, updates updatedAt timestamp, rejects invalid title via validationService, throws for unknown task id) in tests/unit/taskService.test.ts (extend existing file)
+- [x] T032 [US2] Write unit tests for validationService.validateUpdateInput (rejects empty title if provided, rejects title > 150 chars, rejects description > 1000 chars, accepts partial updates, accepts valid full update) in tests/unit/validationService.test.ts (extend existing file)
 
 ### Implementation for User Story 2
 
-- [ ] T033 [US2] Implement taskService.updateTask in src/services/taskService.ts — make tests pass
-- [ ] T034 [US2] Implement validationService.validateUpdateInput in src/services/validationService.ts — make tests pass
-- [ ] T035 [US2] Extend taskStore with updateTask action in src/store/taskStore.ts
-- [ ] T036 [US2] Create Badge component (color-coded priority: green for low, yellow for medium, red for high; accepts priority prop) in src/components/shared/Badge.tsx
-- [ ] T037 [US2] Write integration test for TaskItem edit mode (click edit → fields become editable, save updates task, cancel reverts changes, priority selector shows Badge, due date picker works, overdue date shows red) in tests/integration/TaskItem.test.tsx (extend existing file)
-- [ ] T038 [US2] Implement TaskItem edit mode: inline title/description editing, priority dropdown with Badge preview, date input for due date, overdue date highlighted in red, save/cancel buttons in src/components/TaskItem/TaskItem.tsx
-- [ ] T039 [US2] Write integration test verifying edit persistence (edit task → refresh → edits preserved) in tests/integration/App.test.tsx (extend existing file)
-- [ ] T040 [US2] Run full test suite, verify all US2 acceptance scenarios pass, fix any failures
+- [x] T033 [US2] Implement taskService.updateTask in src/services/taskService.ts — make tests pass
+- [x] T034 [US2] Implement validationService.validateUpdateInput in src/services/validationService.ts — make tests pass
+- [x] T035 [US2] Extend taskStore with updateTask action in src/store/taskStore.ts
+- [x] T036 [US2] Create Badge component (color-coded priority: green for low, yellow for medium, red for high; accepts priority prop) in src/components/shared/Badge.tsx
+- [x] T037 [US2] Write integration test for TaskItem edit mode (click edit → fields become editable, save updates task, cancel reverts changes, priority selector shows Badge, due date picker works, overdue date shows red) in tests/integration/TaskItem.test.tsx (extend existing file)
+- [x] T038 [US2] Implement TaskItem edit mode: inline title/description editing, priority dropdown with Badge preview, date input for due date, overdue date highlighted in red, save/cancel buttons in src/components/TaskItem/TaskItem.tsx
+- [x] T039 [US2] Write integration test verifying edit persistence (edit task → refresh → edits preserved) in tests/integration/App.test.tsx (extend existing file)
+- [x] T040 [US2] Run full test suite, verify all US2 acceptance scenarios pass, fix any failures
 
 **Checkpoint**: US2 complete — tasks can be edited with priority badges and due dates. Commit with `feat: implement US2 — task editing, priority, and due dates`.
 
@@ -119,21 +119,21 @@
 
 ### Tests for User Story 3 (TDD — write FIRST, verify FAIL)
 
-- [ ] T041 [US3] Write unit tests for filterService (filterByStatus returns only matching status, filterByPriority returns only matching priority, searchByTitle is case-insensitive partial match, searchByTitle with empty query returns all, sortTasks by createdAt newest first, sortTasks by dueDate earliest first with nulls last, sortTasks by priority high→medium→low, applyFiltersAndSort chains all operations) in tests/unit/filterService.test.ts
+- [x] T041 [US3] Write unit tests for filterService (filterByStatus returns only matching status, filterByPriority returns only matching priority, searchByTitle is case-insensitive partial match, searchByTitle with empty query returns all, sortTasks by createdAt newest first, sortTasks by dueDate earliest first with nulls last, sortTasks by priority high→medium→low, applyFiltersAndSort chains all operations) in tests/unit/filterService.test.ts
 
 ### Implementation for User Story 3
 
-- [ ] T042 [US3] Implement filterService (filterByStatus, filterByPriority, searchByTitle, sortTasks, applyFiltersAndSort) in src/services/filterService.ts — make tests pass
-- [ ] T043 [US3] Extend taskStore with filter/priorityFilter/sortBy/searchQuery state, setter actions (setFilter, setPriorityFilter, setSortBy, setSearchQuery), and derived selectors (getFilteredTasks, getPendingCount, getTotalCount) in src/store/taskStore.ts
-- [ ] T044 [US3] Write integration test for Header (renders app title, search input updates searchQuery in store, clearing search restores full list) in tests/integration/Header.test.tsx
-- [ ] T045 [US3] Implement Header component (app title + search Input that calls store.setSearchQuery on change) in src/components/Header/Header.tsx
-- [ ] T046 [US3] Write integration test for FilterBar (status filter tabs highlight active, clicking tab changes filter, priority filter changes, sort dropdown changes sort order) in tests/integration/FilterBar.test.tsx
-- [ ] T047 [US3] Implement FilterBar component (status tabs: All/Pending/Completed, priority filter buttons: All/Low/Medium/High, sort dropdown: Created Date/Due Date/Priority) in src/components/FilterBar/FilterBar.tsx
-- [ ] T048 [US3] Write integration test for Footer (displays correct "X of Y tasks remaining" count, count reflects total not filtered view) in tests/integration/Footer.test.tsx
-- [ ] T049 [US3] Implement Footer component (task count summary using store.getPendingCount and store.getTotalCount) in src/components/Footer/Footer.tsx
-- [ ] T050 [US3] Update App.tsx to integrate Header, FilterBar, Footer, and wire TaskList to use store.getFilteredTasks instead of raw tasks
-- [ ] T051 [US3] Write integration test for full filter/sort/search flow (apply status filter → correct tasks shown, apply priority filter → correct tasks shown, search → matches only, sort → correct order, combined filters work together) in tests/integration/App.test.tsx (extend existing file)
-- [ ] T052 [US3] Run full test suite, verify all US3 acceptance scenarios pass, fix any failures
+- [x] T042 [US3] Implement filterService (filterByStatus, filterByPriority, searchByTitle, sortTasks, applyFiltersAndSort) in src/services/filterService.ts — make tests pass
+- [x] T043 [US3] Extend taskStore with filter/priorityFilter/sortBy/searchQuery state, setter actions (setFilter, setPriorityFilter, setSortBy, setSearchQuery), and derived selectors (getFilteredTasks, getPendingCount, getTotalCount) in src/store/taskStore.ts
+- [x] T044 [US3] Write integration test for Header (renders app title, search input updates searchQuery in store, clearing search restores full list) in tests/integration/Header.test.tsx
+- [x] T045 [US3] Implement Header component (app title + search Input that calls store.setSearchQuery on change) in src/components/Header/Header.tsx
+- [x] T046 [US3] Write integration test for FilterBar (status filter tabs highlight active, clicking tab changes filter, priority filter changes, sort dropdown changes sort order) in tests/integration/FilterBar.test.tsx
+- [x] T047 [US3] Implement FilterBar component (status tabs: All/Pending/Completed, priority filter buttons: All/Low/Medium/High, sort dropdown: Created Date/Due Date/Priority) in src/components/FilterBar/FilterBar.tsx
+- [x] T048 [US3] Write integration test for Footer (displays correct "X of Y tasks remaining" count, count reflects total not filtered view) in tests/integration/Footer.test.tsx
+- [x] T049 [US3] Implement Footer component (task count summary using store.getPendingCount and store.getTotalCount) in src/components/Footer/Footer.tsx
+- [x] T050 [US3] Update App.tsx to integrate Header, FilterBar, Footer, and wire TaskList to use store.getFilteredTasks instead of raw tasks
+- [x] T051 [US3] Write integration test for full filter/sort/search flow (apply status filter → correct tasks shown, apply priority filter → correct tasks shown, search → matches only, sort → correct order, combined filters work together) in tests/integration/App.test.tsx (extend existing file)
+- [x] T052 [US3] Run full test suite, verify all US3 acceptance scenarios pass, fix any failures
 
 **Checkpoint**: US3 complete — full filtering, sorting, search, and task count. Commit with `feat: implement US3 — filters, sort, search, and task count`.
 
@@ -147,19 +147,19 @@
 
 ### Tests for User Story 4 (TDD — write FIRST, verify FAIL)
 
-- [ ] T053 [US4] Write unit tests for taskStore.markAllComplete (all pending become completed, already-completed unchanged) and taskStore.clearCompleted (removes all completed, pending unchanged, persists to storage) in tests/unit/taskStore.test.ts (extend existing file)
+- [x] T053 [US4] Write unit tests for taskStore.markAllComplete (all pending become completed, already-completed unchanged) and taskStore.clearCompleted (removes all completed, pending unchanged, persists to storage) in tests/unit/taskStore.test.ts (extend existing file)
 
 ### Implementation for User Story 4
 
-- [ ] T054 [US4] Implement markAllComplete and clearCompleted actions in src/store/taskStore.ts — make tests pass
-- [ ] T055 [US4] Write integration test for Footer bulk actions ("Mark all complete" button marks all tasks, "Clear completed" button removes completed tasks, buttons disabled when not applicable) in tests/integration/Footer.test.tsx (extend existing file)
-- [ ] T056 [US4] Add "Mark all complete" and "Clear completed" buttons to Footer in src/components/Footer/Footer.tsx
-- [ ] T057 [US4] Add CSS transition animations for task add (fade-in/slide-down), remove (fade-out/slide-up), and complete (strikethrough transition) in src/components/TaskItem/TaskItem.tsx and src/components/TaskList/TaskList.tsx
-- [ ] T058 [US4] Implement keyboard navigation: Tab order for all interactive elements, Enter to submit forms, Space to toggle checkboxes, Escape to close modals across all components
-- [ ] T059 [US4] Implement responsive layout: mobile (< 768px) single column full-width, tablet stacked, desktop (> 1024px) centered max-width container in src/App.tsx and all components using Tailwind responsive classes
-- [ ] T060 [US4] Run WCAG 2.1 AA audit: verify aria-labels on all buttons, sufficient color contrast ratios, visible focus indicators, screen reader compatibility, and fix any violations
-- [ ] T061 [US4] Write integration test for keyboard navigation and accessibility (Tab through all elements, Enter/Space interactions, aria attributes present) in tests/integration/App.test.tsx (extend existing file)
-- [ ] T062 [US4] Run full test suite, verify all US4 acceptance scenarios pass, fix any failures
+- [x] T054 [US4] Implement markAllComplete and clearCompleted actions in src/store/taskStore.ts — make tests pass
+- [x] T055 [US4] Write integration test for Footer bulk actions ("Mark all complete" button marks all tasks, "Clear completed" button removes completed tasks, buttons disabled when not applicable) in tests/integration/Footer.test.tsx (extend existing file)
+- [x] T056 [US4] Add "Mark all complete" and "Clear completed" buttons to Footer in src/components/Footer/Footer.tsx
+- [x] T057 [US4] Add CSS transition animations for task add (fade-in/slide-down), remove (fade-out/slide-up), and complete (strikethrough transition) in src/components/TaskItem/TaskItem.tsx and src/components/TaskList/TaskList.tsx
+- [x] T058 [US4] Implement keyboard navigation: Tab order for all interactive elements, Enter to submit forms, Space to toggle checkboxes, Escape to close modals across all components
+- [x] T059 [US4] Implement responsive layout: mobile (< 768px) single column full-width, tablet stacked, desktop (> 1024px) centered max-width container in src/App.tsx and all components using Tailwind responsive classes
+- [x] T060 [US4] Run WCAG 2.1 AA audit: verify aria-labels on all buttons, sufficient color contrast ratios, visible focus indicators, screen reader compatibility, and fix any violations
+- [x] T061 [US4] Write integration test for keyboard navigation and accessibility (Tab through all elements, Enter/Space interactions, aria attributes present) in tests/integration/App.test.tsx (extend existing file)
+- [x] T062 [US4] Run full test suite, verify all US4 acceptance scenarios pass, fix any failures
 
 **Checkpoint**: US4 complete — bulk actions, animations, keyboard accessible, responsive, WCAG compliant. Commit with `feat: implement US4 — bulk actions, animations, keyboard nav, and accessibility`.
 
@@ -169,12 +169,12 @@
 
 **Purpose**: Final validation, optimization, and cleanup
 
-- [ ] T063 Run full test suite (`npm run test:run`) — all tests must pass with zero failures
-- [ ] T064 [P] Run type-check (`npm run type-check`) — zero TypeScript errors
-- [ ] T065 [P] Run linter (`npm run lint`) — zero warnings or errors
-- [ ] T066 Production build (`npm run build`) — verify clean build and bundle size < 100KB
-- [ ] T067 Run quickstart.md verification steps end-to-end (all 6 verification steps pass)
-- [ ] T068 Final code review: remove dead code, unused imports, TODO comments; verify all files follow naming conventions
+- [x] T063 Run full test suite (`npm run test:run`) — all tests must pass with zero failures
+- [x] T064 [P] Run type-check (`npm run type-check`) — zero TypeScript errors
+- [x] T065 [P] Run linter (`npm run lint`) — zero warnings or errors
+- [x] T066 Production build (`npm run build`) — verify clean build and bundle size < 100KB
+- [x] T067 Run quickstart.md verification steps end-to-end (all 6 verification steps pass)
+- [x] T068 Final code review: remove dead code, unused imports, TODO comments; verify all files follow naming conventions
 
 **Checkpoint**: All done. Commit with `chore: final polish, verification, and cleanup`.
 
